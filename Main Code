@@ -1,0 +1,64 @@
+#include <iostream>
+#include <unordered_map>
+#include <string>
+
+using namespace std;
+
+void showMenu(const unordered_map<string, int>& menu) {
+    cout << "\n================================" << endl;
+    cout << "        OUR RESTAURANT MENU      " << endl;
+    cout << "================================" << endl;
+    for (auto const& [item, price] : menu) {
+        cout << "- " << item << ": $" << price << endl;
+    }
+    cout << "================================" << endl;
+}
+
+int main() {
+    unordered_map<string, int> menu = {
+        {"burger", 5}, {"fries", 3}, {"soda", 2}, {"salad", 4}, 
+        {"pizza", 8}, {"ice cream", 6}, {"coffee", 3}, {"tea", 2}, 
+        {"sandwich", 7}, {"hot dog", 4}
+    };
+
+    string control;
+    bool systemRunning = true;
+
+    while (systemRunning) {
+        cout << "\n[NEW ORDER] Type 'new' to start, or 'done' to exit: ";
+        cin >> control;
+
+        if (control == "done") {
+            cout << "Goodbye!" << endl;
+            systemRunning = false;
+        } 
+        else if (control == "new") {
+            showMenu(menu);
+            int totalBill = 0;
+            string item;
+            int quantity;
+
+            while (true) {
+                cout << "\nItem (or 'finish'): ";
+                cin >> item;
+
+                if (item == "finish") break;
+
+                cout << "Quantity: ";
+                cin >> quantity;
+
+                if (menu.find(item) != menu.end()) {
+                    totalBill += (menu[item] * quantity);
+                    cout << ">> Added " << quantity << " " << item << " to cart." << endl;
+                } else {
+                    cout << ">> Sorry, we don't offer this." << endl;
+                }
+            }
+            cout << "\n--------------------------------" << endl;
+            cout << "FINAL BILL: $" << totalBill << endl;
+            cout << "--------------------------------" << endl;
+        }
+    }
+
+    return 0;
+}
